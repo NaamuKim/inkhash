@@ -37,6 +37,9 @@
     "typecheck": "tsc --noEmit",
     "prepublishOnly": "tsdown"
   },
+  "dependencies": {
+    "c12": "4.0.0-rc.4"
+  },
   "devDependencies": {
     "@types/node": "^26.6.11",
     "tsdown": "^0.23.8",
