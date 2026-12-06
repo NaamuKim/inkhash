@@ -1,0 +1,6 @@
+node_modules
+dist
+.inkhash
+inkhash.lock
+bench/.fixture
+bench/results

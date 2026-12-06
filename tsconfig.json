@@ -1,0 +1,34 @@
+{
+  "compilerOptions": {
+    "target": "esnext",
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "jsx": "react-jsx",
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "lib": [
+      "esnext",
+      "dom"
+    ],
+    "types": [
+      "node"
+    ],
+    "paths": {
+      "inkhash": [
+        "./src/index.ts"
+      ]
+    }
+  },
+  "include": [
+    "src",
+    "bench",
+    "test",
+    "fixtures"
+  ],
+  "exclude": [
+    "**/node_modules"
+  ]
+}
