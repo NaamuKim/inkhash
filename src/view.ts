@@ -18,7 +18,13 @@ const attributes = ['src', 'srcset', 'poster', 'href', 'xlink:href']
 
 async function bytes(url: string, config: Config) {
   if (url.startsWith('data:')) return url
-  const file = url.startsWith('file:') ? fileURLToPath(url) : url.startsWith('/') && !existsSync(url) ? join(config.public, url) : /^[a-z]+:/i.test(url) ? null : resolve(url)
+  const file = url.startsWith('file:')
+    ? fileURLToPath(url)
+    : url.startsWith('/') && !existsSync(url)
+      ? join(config.public, url)
+      : /^[a-z]+:/i.test(url)
+        ? null
+        : resolve(url)
   return file && existsSync(file) ? hash(await readFile(file)) : null
 }
 
@@ -41,7 +47,7 @@ export async function page(view: View, config: Config, sheet: (file: string) => 
   const refs = [
     ...urls,
     ...inline.flatMap(s => [...s.matchAll(/url\(\s*['"]?([^'")]+)/g)].map(m => m[1])),
-    ...elements.flatMap(e => attributes.flatMap(a => e.name === 'a' ? [] : e.attribs[a]?.split(',').map(s => s.trim().split(/\s+/)[0]) ?? [])),
+    ...elements.flatMap(e => attributes.flatMap(a => (e.name === 'a' ? [] : (e.attribs[a]?.split(',').map(s => s.trim().split(/\s+/)[0]) ?? [])))),
   ]
   const assets = await Promise.all([...new Set(refs)].sort().map(async ref => [ref, await bytes(ref, config)]))
   if (assets.some(([, b]) => b === null)) return null

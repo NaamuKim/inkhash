@@ -45,7 +45,7 @@ export async function accept(config: Config, cause: string, view?: string) {
   const accepted: Lock[] = []
   for (const v of await db.last()) {
     if (v.status === 'skip' || (view && v.view !== view)) continue
-    accepted.push(locks[`${v.renderer}:${v.view}`] = { view: v.view, renderer: v.renderer, key: v.key, acceptedAt: new Date().toISOString(), cause })
+    accepted.push((locks[`${v.renderer}:${v.view}`] = { view: v.view, renderer: v.renderer, key: v.key, acceptedAt: new Date().toISOString(), cause }))
   }
   await db.write(locks)
   return accepted

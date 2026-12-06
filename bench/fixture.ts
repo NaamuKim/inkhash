@@ -4,8 +4,10 @@ import { join } from 'node:path'
 export const dir = join(import.meta.dirname, '.fixture')
 
 export const css = {
-  tokens: ':root{--accent:#0a7cff;--fg:#222;--radius:8px;--shadow:0 4px 12px #0002;--unused:#f00}\nbody{font:14px/1.4 system-ui,sans-serif;color:var(--fg);margin:16px}',
-  Button: '.btn{padding:8px 16px;border:1px solid #ccc;border-radius:var(--radius);background:#fff}\n.btn.primary{background:var(--accent);color:#fff}\n.btn:hover{background:#eee}',
+  tokens:
+    ':root{--accent:#0a7cff;--fg:#222;--radius:8px;--shadow:0 4px 12px #0002;--unused:#f00}\nbody{font:14px/1.4 system-ui,sans-serif;color:var(--fg);margin:16px}',
+  Button:
+    '.btn{padding:8px 16px;border:1px solid #ccc;border-radius:var(--radius);background:#fff}\n.btn.primary{background:var(--accent);color:#fff}\n.btn:hover{background:#eee}',
   Card: '.card{width:320px;padding:16px;border-radius:var(--radius);box-shadow:var(--shadow)}\n.card img{width:48px;height:48px}',
   Badge: '.badge{display:inline-block;padding:2px 8px;border-radius:999px;background:#eee}\n.badge.accent{background:var(--accent);color:#fff}',
   List: '.list li{padding:4px 0;border-bottom:1px solid #eee}',
@@ -22,14 +24,15 @@ const components: Record<string, string> = {
   Banner: `export const Banner = ({ title }: { title: string }) => <div className="banner"><h1>{title}</h1></div>`,
 }
 
-const props = (kind: string, i: number) => ({
-  Button: { label: `Button ${i}`, primary: i % 4 === 0 },
-  Card: { title: `Card ${i}`, body: 'Lorem ipsum dolor sit amet. '.repeat(i % 5 + 1) },
-  Badge: { label: `Badge ${i}`, accent: i % 3 === 0 },
-  List: { items: Array.from({ length: i % 6 + 2 }, (_, n) => `Item ${n}`) },
-  Table: { rows: Array.from({ length: 4 }, (_, r) => Array.from({ length: 3 }, (_, c) => r * c + i)) },
-  Banner: { title: `Banner ${i}` },
-})[kind]
+const props = (kind: string, i: number) =>
+  ({
+    Button: { label: `Button ${i}`, primary: i % 4 === 0 },
+    Card: { title: `Card ${i}`, body: 'Lorem ipsum dolor sit amet. '.repeat((i % 5) + 1) },
+    Badge: { label: `Badge ${i}`, accent: i % 3 === 0 },
+    List: { items: Array.from({ length: (i % 6) + 2 }, (_, n) => `Item ${n}`) },
+    Table: { rows: Array.from({ length: 4 }, (_, r) => Array.from({ length: 3 }, (_, c) => r * c + i)) },
+    Banner: { title: `Banner ${i}` },
+  })[kind]
 
 export async function setup(count: number) {
   await mkdir(dir, { recursive: true })

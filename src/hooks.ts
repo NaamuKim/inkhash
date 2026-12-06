@@ -16,7 +16,13 @@ registerHooks({
       result = next(specifier, context)
     } catch (error) {
       if (!specifier.startsWith('.')) throw error
-      const found = extensions.map(ext => { try { return next(specifier + ext, context) } catch {} }).find(Boolean)
+      const found = extensions
+        .map(ext => {
+          try {
+            return next(specifier + ext, context)
+          } catch {}
+        })
+        .find(Boolean)
       if (!found) throw error
       result = found
     }

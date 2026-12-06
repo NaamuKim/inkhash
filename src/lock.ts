@@ -2,7 +2,11 @@ import { existsSync } from 'node:fs'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 
-export interface Page { markup: string, css: string, assets: string }
+export interface Page {
+  markup: string
+  css: string
+  assets: string
+}
 
 export interface Key {
   renderer: string
@@ -29,14 +33,14 @@ export interface Lock {
   cause: string
 }
 
-const read = async <T>(file: string, fallback: T): Promise<T> => existsSync(file) ? JSON.parse(await readFile(file, 'utf8')) : fallback
+const read = async <T>(file: string, fallback: T): Promise<T> => (existsSync(file) ? JSON.parse(await readFile(file, 'utf8')) : fallback)
 
 const write = async (file: string, value: unknown) => {
   await mkdir(dirname(file), { recursive: true })
   await writeFile(file, JSON.stringify(value, null, 2) + '\n')
 }
 
-export function open(config: { dir: string, lock: string }) {
+export function open(config: { dir: string; lock: string }) {
   const last = join(config.dir, 'last.json')
   return {
     read: () => read<Record<string, Lock>>(config.lock, {}),

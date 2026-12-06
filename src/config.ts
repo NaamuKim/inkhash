@@ -14,8 +14,8 @@ export interface Config {
   css: string[]
   template: string
   public: string
-  device: { viewport: { width: number, height: number }, dpr: number, safeArea?: { top: number, bottom: number } }
-  media: { colorScheme: 'light' | 'dark', reducedMotion: boolean, locale: string }
+  device: { viewport: { width: number; height: number }; dpr: number; safeArea?: { top: number; bottom: number } }
+  media: { colorScheme: 'light' | 'dark'; reducedMotion: boolean; locale: string }
   dir: string
   lock: string
 }

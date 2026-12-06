@@ -7,7 +7,8 @@ import { accept, run } from '../src/run.ts'
 
 const css = {
   tokens: ':root{--accent:#06f;--unused:red;--radius:4px}body{margin:0}',
-  button: '.btn{border-radius:var(--radius)}.btn.primary{background:var(--accent)}.btn:hover{color:red}.ghost:hover{color:blue}@media (min-width:600px){.btn{padding:8px}}',
+  button:
+    '.btn{border-radius:var(--radius)}.btn.primary{background:var(--accent)}.btn:hover{color:red}.ghost:hover{color:blue}@media (min-width:600px){.btn{padding:8px}}',
 }
 const profile = (digest: string) => JSON.stringify({ id: 'chromium-131', digest, engine: 'chromium', arch: 'arm64', raster: 'software', fonts: [] })
 
@@ -17,7 +18,8 @@ before(async () => {
   fixture = await createFixture({
     'tokens.css': css.tokens,
     'Button.css': css.button,
-    'Card.css': '.card{box-shadow:0 1px 2px #0003}@font-face{font-family:Brand;src:url(./brand.woff2)}@font-face{font-family:Other;src:url(./other.woff2)}.card h2{font-family:Brand}',
+    'Card.css':
+      '.card{box-shadow:0 1px 2px #0003}@font-face{font-family:Brand;src:url(./brand.woff2)}@font-face{font-family:Other;src:url(./other.woff2)}.card h2{font-family:Brand}',
     'brand.woff2': 'brand-v1',
     'other.woff2': 'other-v1',
     'logo.png': 'png-v1',
@@ -33,7 +35,14 @@ after(() => fixture.rm())
 
 const file = (name: string, content: string) => fixture.writeFile(name, content)
 const bundle = (digest: string) => file('.inkhash/renderers/chromium-131.json', profile(digest))
-const config = (views: Config['views']): Config => ({ ...defaults, dir: join(dir, '.inkhash'), lock: join(dir, 'inkhash.lock'), renderers: ['chromium-131'], css: [join(dir, 'tokens.css')], views })
+const config = (views: Config['views']): Config => ({
+  ...defaults,
+  dir: join(dir, '.inkhash'),
+  lock: join(dir, 'inkhash.lock'),
+  renderers: ['chromium-131'],
+  css: [join(dir, 'tokens.css')],
+  views,
+})
 const views = (): Config['views'] => [
   { id: 'button', import: join(dir, 'Button.tsx'), export: 'Button', props: { label: 'Go' } },
   { id: 'button-primary', import: join(dir, 'Button.tsx'), export: 'Button', props: { label: 'Go', primary: true } },
@@ -41,7 +50,10 @@ const views = (): Config['views'] => [
   { id: 'window', import: join(dir, 'Window.tsx') },
 ]
 const verdicts = async (list = views()) => Object.fromEntries((await run(config(list))).map(v => [v.view, v]))
-const status = async () => Object.fromEntries(Object.entries(await verdicts()).map(([k, v]) => [k, v.status === 'skip' ? 'skip' : `${v.reason}${v.changed ? ':' + v.changed.join('+') : ''}`]))
+const status = async () =>
+  Object.fromEntries(
+    Object.entries(await verdicts()).map(([k, v]) => [k, v.status === 'skip' ? 'skip' : `${v.reason}${v.changed ? ':' + v.changed.join('+') : ''}`]),
+  )
 
 test('baseline', async () => {
   assert.deepEqual(await status(), { button: 'new', 'button-primary': 'new', card: 'new', window: 'unkeyable' })
@@ -60,11 +72,20 @@ test('token change recaptures only views that resolve it', async () => {
 })
 
 test('state and media rules are kept conservatively', async () => {
-  await file('Button.css', '.btn{border-radius:var(--radius)}.btn.primary{background:var(--accent)}.btn:hover{color:green}.ghost:hover{color:blue}@media (min-width:600px){.btn{padding:8px}}')
+  await file(
+    'Button.css',
+    '.btn{border-radius:var(--radius)}.btn.primary{background:var(--accent)}.btn:hover{color:green}.ghost:hover{color:blue}@media (min-width:600px){.btn{padding:8px}}',
+  )
   assert.equal((await verdicts()).button.reason, 'page')
-  await file('Button.css', '.btn{border-radius:var(--radius)}.btn.primary{background:var(--accent)}.btn:hover{color:red}.ghost:hover{color:blue}@media (min-width:600px){.btn{padding:9px}}')
+  await file(
+    'Button.css',
+    '.btn{border-radius:var(--radius)}.btn.primary{background:var(--accent)}.btn:hover{color:red}.ghost:hover{color:blue}@media (min-width:600px){.btn{padding:9px}}',
+  )
   assert.equal((await verdicts()).button.reason, 'page')
-  await file('Button.css', '.btn{border-radius:var(--radius)}.btn.primary{background:var(--accent)}.btn:hover{color:red}.ghost:hover{color:pink}@media (min-width:600px){.btn{padding:8px}}')
+  await file(
+    'Button.css',
+    '.btn{border-radius:var(--radius)}.btn.primary{background:var(--accent)}.btn:hover{color:red}.ghost:hover{color:pink}@media (min-width:600px){.btn{padding:8px}}',
+  )
   assert.equal((await verdicts()).button.status, 'skip')
 })
 

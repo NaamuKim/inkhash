@@ -9,26 +9,12 @@
     "resolveJsonModule": true,
     "allowImportingTsExtensions": true,
     "noEmit": true,
-    "lib": [
-      "esnext",
-      "dom"
-    ],
-    "types": [
-      "node"
-    ],
+    "lib": ["esnext", "dom"],
+    "types": ["node"],
     "paths": {
-      "inkhash": [
-        "./src/index.ts"
-      ]
+      "inkhash": ["./src/index.ts"]
     }
   },
-  "include": [
-    "src",
-    "bench",
-    "test",
-    "fixtures"
-  ],
-  "exclude": [
-    "**/node_modules"
-  ]
+  "include": ["src", "bench", "test", "fixtures"],
+  "exclude": ["**/node_modules"]
 }

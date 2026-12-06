@@ -13,7 +13,10 @@
 @layer base {
   body {
     margin: 16px;
-    font: 14px/1.4 Helvetica, Arial, sans-serif;
+    font:
+      14px/1.4 Helvetica,
+      Arial,
+      sans-serif;
     color: var(--fg);
   }
 }
