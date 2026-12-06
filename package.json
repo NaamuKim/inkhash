@@ -1,6 +1,6 @@
 {
   "name": "inkhash",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "Visual regression keys from React views and browser profiles, without running a browser",
   "keywords": [
     "css",
