@@ -1,5 +1,0 @@
----
-"inkhash": patch
----
-
-Initial release
