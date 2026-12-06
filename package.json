@@ -2,39 +2,38 @@
   "name": "inkhash",
   "version": "0.0.1",
   "description": "Visual regression keys from React views and browser profiles, without running a browser",
+  "keywords": [
+    "css",
+    "react",
+    "static-analysis",
+    "visual-regression",
+    "vrt"
+  ],
+  "homepage": "https://github.com/NaamuKim/inkhash#readme",
+  "bugs": "https://github.com/NaamuKim/inkhash/issues",
   "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/NaamuKim/inkhash.git"
   },
-  "homepage": "https://github.com/NaamuKim/inkhash#readme",
-  "bugs": "https://github.com/NaamuKim/inkhash/issues",
-  "type": "module",
-  "keywords": [
-    "visual-regression",
-    "vrt",
-    "react",
-    "css",
-    "static-analysis"
-  ],
   "bin": {
     "inkhash": "./dist/cli.mjs"
   },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
   "exports": {
     ".": {
       "types": "./dist/index.d.mts",
       "default": "./dist/index.mjs"
     }
   },
-  "files": [
-    "dist"
-  ],
-  "engines": {
-    "node": ">=22.15"
-  },
   "scripts": {
     "build": "tsdown",
     "typecheck": "tsc --noEmit",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
     "test": "tsdown && node --test 'test/*.test.ts'",
     "bench": "node bench/bench.ts",
     "changeset": "changeset",
@@ -57,6 +56,7 @@
     "@types/react-dom": "^19.3.0",
     "fs-fixture": "^2.16.2",
     "odiff-bin": "^4.5.0",
+    "oxfmt": "^0.81.0",
     "playwright-core": "^1.65.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -66,5 +66,8 @@
   "peerDependencies": {
     "react": ">=18",
     "react-dom": ">=18"
+  },
+  "engines": {
+    "node": ">=22.15"
   }
 }
