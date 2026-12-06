@@ -3,30 +3,11 @@
   padding: calc(var(--space) * 2);
   border-radius: var(--radius);
   box-shadow: 0 4px 12px #0002;
-
-  & .title {
-    margin: 8px 0 4px;
-    font-size: 18px;
-  }
 }
 
 .icon {
   width: 32px;
   height: 32px;
-}
-
-.body {
-  color: var(--muted);
-}
-
-.card:has(button) {
-  outline: 2px solid var(--brand);
-}
-
-@media (max-width: 600px) {
-  .card {
-    width: 240px;
-  }
 }
 
 @media (min-width: 1000px) {

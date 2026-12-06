@@ -1,5 +1,5 @@
 import styles from './Button.module.css'
 
-export const Button = ({ label, variant }: { label: string; variant?: 'primary' | 'danger' }) => (
-  <button className={[styles.button, variant && styles[variant]].filter(Boolean).join(' ')}>{label}</button>
+export const Button = ({ label, primary }: { label: string; primary?: boolean }) => (
+  <button className={primary ? `${styles.button} ${styles.primary}` : styles.button}>{label}</button>
 )

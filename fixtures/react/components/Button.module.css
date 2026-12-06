@@ -3,24 +3,13 @@
   border: 1px solid #d0d0d5;
   border-radius: var(--radius);
   background: #fff;
-  color: var(--fg);
 }
 
 .button:hover {
-  background: var(--hover);
+  background: #f0f0f3;
 }
 
 .primary {
   background: var(--accent);
-  border-color: transparent;
   color: #fff;
-}
-
-.danger {
-  background: var(--danger);
-  color: #fff;
-}
-
-.ghost {
-  background: transparent;
 }

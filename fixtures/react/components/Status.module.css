@@ -1,0 +1,8 @@
+.pending {
+  color: var(--muted);
+}
+
+.ready {
+  color: var(--brand);
+  font-weight: 600;
+}
