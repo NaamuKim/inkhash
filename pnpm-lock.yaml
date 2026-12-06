@@ -39,6 +39,9 @@ importers:
       '@types/react-dom':
         specifier: ^19.3.0
         version: 19.3.0(@types/react@19.3.3)
+      fs-fixture:
+        specifier: ^2.16.2
+        version: 2.16.2
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -560,6 +563,10 @@ packages:
       picomatch:
         optional: true
 
+  fs-fixture@2.16.2:
+    resolution: {integrity: sha512-X0IYcTb6cZt42nlVZEk0cvFdITmlqhkxxfjqMZyUkApvRrDa7HORInQ9EEU29SM2nlJ33eB47H7pos/hbzgz+w==}
+    engines: {node: '>=18.0.0'}
+
   get-tsconfig@5.0.0-beta.6:
     resolution: {integrity: sha512-X6fBC0pmImC70gvX2zm56go9hx0MyoGVdG0tUCkg/D+Xnh5TJsOZ7iDbOdI3PvmtrDxnu1YdDufpK2QJX1Meqw==}
     engines: {node: '>=20.20.0'}
@@ -1001,6 +1008,8 @@ snapshots:
   fdir@6.5.0(picomatch@4.0.7):
     optionalDependencies:
       picomatch: 4.0.7
+
+  fs-fixture@2.16.2: {}
 
   get-tsconfig@5.0.0-beta.6:
     dependencies:
