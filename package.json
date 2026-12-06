@@ -36,6 +36,7 @@
     "build": "tsdown",
     "typecheck": "tsc --noEmit",
     "test": "tsdown && node --test 'test/*.test.ts'",
+    "bench": "node bench/bench.ts",
     "prepublishOnly": "tsdown"
   },
   "dependencies": {
