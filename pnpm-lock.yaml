@@ -11,6 +11,9 @@ importers:
       c12:
         specifier: 4.0.0-rc.4
         version: 4.0.0-rc.4
+      citty:
+        specifier: ^0.2.2
+        version: 0.2.2
       css-select:
         specifier: ^7.0.0
         version: 7.0.0
@@ -485,6 +488,9 @@ packages:
     resolution: {integrity: sha512-8zc+h51HxpodKsA7L4PpBNd+9qlrfuUcyUDE5a793BJfN4NZgwk7v9NmrY3ptZ+Sk0+ToigxSzkb47AsEgyizw==}
     engines: {node: '>=20.19.0'}
 
+  citty@0.2.2:
+    resolution: {integrity: sha512-+6vJA3L98yv+IdfKGZHBNiGW5KHn22e/JwID0Strsz8h4S/csAu/OuICwxrg44k5MRiZHWIo8XXuJgQTriRP4w==}
+
   confbox@0.3.2:
     resolution: {integrity: sha512-ZUAKhKlkCOrIGKc8cj7zek9s9z1mveHif/25nUshI2BzCRzF7KH7KHa+Lnh2ubq+e1tIlaFuP763mzW4qVoehg==}
 
@@ -943,6 +949,8 @@ snapshots:
       rc9: 3.1.0
 
   cac@7.1.1: {}
+
+  citty@0.2.2: {}
 
   confbox@0.3.2: {}
 
