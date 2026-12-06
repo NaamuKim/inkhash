@@ -8,11 +8,11 @@ import type { Element } from 'domhandler'
 import { parseDocument } from 'htmlparser2'
 import type { Root } from 'postcss'
 import { createElement } from 'react'
-import { renderToStaticMarkup } from 'react-dom/server'
 import type { Config, View } from './config.ts'
 import { hash } from './hash.ts'
 import type { Page } from './lock.ts'
 import { select } from './css.ts'
+import { mount, register } from './dom.ts'
 
 const attributes = ['src', 'srcset', 'poster', 'href', 'xlink:href']
 
@@ -28,17 +28,21 @@ async function bytes(url: string, config: Config) {
   return file && existsSync(file) ? hash(await readFile(file)) : null
 }
 
+let ready = false
+
 export async function render(view: View, config: Config) {
+  if (!ready) register(config)
+  ready = true
   const url = pathToFileURL(resolve(view.import)).href
   const mod = await import(url)
-  const markup = config.template.replace('{view}', renderToStaticMarkup(createElement(mod[view.export ?? 'default'], view.props)))
+  const { markup, touched } = await mount(createElement(mod[view.export ?? 'default'], view.props), config.template)
   const css = [...config.css.map(f => resolve(f)), ...[...closure(url)].filter(u => u.endsWith('.css')).map(u => fileURLToPath(u))]
-  return { markup, css }
+  return { markup, css, touched }
 }
 
 export async function page(view: View, config: Config, sheet: (file: string) => Promise<Root>): Promise<Page | null> {
   const rendered = await render(view, config).catch(() => null)
-  if (!rendered) return null
+  if (!rendered || rendered.touched.length) return null
   const { markup, css: files } = rendered
   const doc = parseDocument(markup)
   const elements = selectAll<any, Element>('[src],[srcset],[poster],image[href],use[href],[style]', doc)
