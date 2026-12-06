@@ -4,3 +4,4 @@ dist
 inkhash.lock
 bench/.fixture
 bench/results
+docs/doc_build
