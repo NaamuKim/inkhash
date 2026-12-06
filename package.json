@@ -39,7 +39,10 @@
   },
   "dependencies": {
     "c12": "4.0.0-rc.4",
-    "oxc-transform": "^0.161.0"
+    "css-select": "^7.0.0",
+    "domhandler": "^6.0.1",
+    "oxc-transform": "^0.161.0",
+    "postcss": "^8.5.34"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
