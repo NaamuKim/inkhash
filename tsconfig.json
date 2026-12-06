@@ -15,6 +15,6 @@
       "inkhash": ["./src/index.ts"]
     }
   },
-  "include": ["src", "bench", "test", "fixtures"],
+  "include": ["src", "test", "e2e", "bench", "fixtures"],
   "exclude": ["**/node_modules"]
 }
