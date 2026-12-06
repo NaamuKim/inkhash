@@ -1,0 +1,11 @@
+:root {
+  --brand: #0a7cff;
+  --accent: var(--brand);
+  --danger: #e5484d;
+  --fg: #1c2024;
+  --muted: #60646c;
+  --radius: 8px;
+  --space: 8px;
+  --hover: #f0f0f3;
+  --unused: #ff00ff;
+}
